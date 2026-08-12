@@ -132,9 +132,6 @@ td { font-size:12px; }
 .no { color:#7b878b; }
 .price, .estimate { font:750 12px var(--font-geist-mono); }
 .estimate { background:#f1eee4; }
-.current-row td { background:rgba(255,89,72,.09); }
-.current-row td:first-child { border-left:4px solid var(--red); }
-.model-id small { display:inline-block; margin-left:8px; padding:3px 5px; background:var(--red); color:white; font:700 9px var(--font-geist-sans); }
 .model-notes { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:14px; border:1px solid var(--line); background:var(--line); }
 .model-notes p { margin:0; padding:14px 16px; background:var(--cream); color:#58666c; font-size:11px; line-height:1.6; }
 .model-notes a { text-decoration:underline; text-underline-offset:3px; }
