@@ -171,7 +171,12 @@ export default function Home() {
             <div className="controls panel-light">
               <label>대체 모델<select value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>{MODELS.map((model) => <option key={model.id} value={model.id}>{model.id}</option>)}</select></label>
               <label>호출 횟수<div className="input-pair"><input type="range" min="0" max="100000" step="100" value={Math.min(calls, 100000)} onChange={(e) => setCalls(Number(e.target.value))} /><input type="number" min="0" value={calls} onChange={(e) => setCalls(Math.max(0, Number(e.target.value)))} /></div></label>
-              <div className="presets"><button onClick={() => setCalls(EXACT_CALLS)}>현재 월간</button><button onClick={() => setCalls(8640)}>0.1Hz 하루</button><button onClick={() => setCalls(86400)}>1Hz 하루</button></div>
+              <div className="presets">
+                <button onClick={() => setCalls(EXACT_CALLS)} title="2026년 8월 1일부터 12일까지 실제 집계된 23,676회">현재 집계 · 23,676회</button>
+                <button onClick={() => setCalls(8640)} title="10초마다 1회씩 24시간 계속 호출: 8,640회">0.1Hz × 24시간 · 8,640회</button>
+                <button onClick={() => setCalls(86400)} title="1초마다 1회씩 24시간 계속 호출: 86,400회">1Hz × 24시간 · 86,400회</button>
+              </div>
+              <p className="preset-note"><b>24시간 상시 호출 가정:</b> 0.1Hz는 10초마다 1회, 1Hz는 1초마다 1회를 하루 종일 호출한 경우다. 실제 로봇 가동 시간이 2시간이면 이 비용의 2/24만 적용된다.</p>
               <div className="three-inputs">
                 <label>평균 입력 토큰<input type="number" min="0" value={avgInput} onChange={(e) => setAvgInput(Math.max(0, Number(e.target.value)))} /></label>
                 <label>평균 출력 토큰<input type="number" min="0" value={avgOutput} onChange={(e) => setAvgOutput(Math.max(0, Number(e.target.value)))} /></label>

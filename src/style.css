@@ -86,6 +86,8 @@ h1 em, h2 em { color:var(--red); font-style:normal; }
 .presets { display:flex; gap:8px; margin:-12px 0 28px; }
 .presets button { padding:8px 11px; border:1px solid #b8bebc; background:transparent; font-size:11px; font-weight:700; }
 .presets button:hover { background:white; }
+.preset-note { margin:-15px 0 28px; padding:12px 14px; border-left:3px solid var(--red); background:#e5e1d8; color:#59666c; font-size:11px; line-height:1.65; }
+.preset-note b { color:var(--ink); }
 .three-inputs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
 .three-inputs label { font-size:11px; font-weight:750; }
 .formula { margin:10px 0 0; color:#78858a; font-size:10px; line-height:1.5; }
@@ -215,6 +217,8 @@ footer a { font-size:12px; }
   .panel, .panel-light, .result-card { padding:22px; }
   .usage-row { align-items:start; flex-direction:column; gap:8px; }
   .three-inputs { grid-template-columns:1fr; }
+  .presets { flex-direction:column; }
+  .presets button { text-align:left; }
   .model-notes { grid-template-columns:1fr; }
   .result-meta { grid-template-columns:1fr; gap:14px; }
   .table-toolbar { align-items:flex-start; flex-direction:column; gap:10px; }
