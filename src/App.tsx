@@ -6,39 +6,59 @@ type Model = {
   family: string;
   id: string;
   status: string;
+  modality: "VLM" | "Text";
   input: number;
   output: number;
 };
 
-type SortKey = "family" | "id" | "status" | "input" | "output" | "workload";
+type SortKey = "family" | "id" | "status" | "modality" | "input" | "output" | "workload";
 
 const MODELS: Model[] = [
-  { family: "Gemini", id: "gemini-2.5-flash-lite", status: "GA · 10/16 종료 예정²", input: 0.1, output: 0.4 },
-  { family: "Gemini", id: "gemini-2.5-flash", status: "GA · 10/16 종료 예정²", input: 0.3, output: 2.5 },
-  { family: "Gemini", id: "gemini-2.5-pro", status: "GA · 10/16 종료 예정²", input: 1.25, output: 10 },
-  { family: "Gemini", id: "gemini-3-flash-preview", status: "Preview", input: 0.5, output: 3 },
-  { family: "Gemini", id: "gemini-3.1-flash-lite", status: "GA", input: 0.25, output: 1.5 },
-  { family: "Gemini", id: "gemini-3.1-pro-preview", status: "Preview", input: 2, output: 12 },
-  { family: "Gemini", id: "gemini-3.5-flash-lite", status: "GA", input: 0.3, output: 2.5 },
-  { family: "Gemini", id: "gemini-3.5-flash", status: "GA", input: 1.5, output: 9 },
-  { family: "Gemini", id: "gemini-3.6-flash", status: "GA", input: 1.5, output: 7.5 },
-  { family: "Gemma", id: "google/gemma-4-26b-a4b-it-maas", status: "Experimental", input: 0.15, output: 0.6 },
-  { family: "OpenAI", id: "openai/gpt-oss-20b-maas", status: "GA → Deprecated¹", input: 0.07, output: 0.25 },
-  { family: "OpenAI", id: "openai/gpt-oss-120b-maas", status: "GA", input: 0.09, output: 0.36 },
-  { family: "GLM", id: "zai-org/glm-4.7-maas", status: "GA → Deprecated¹", input: 0.6, output: 2.2 },
-  { family: "GLM", id: "zai-org/glm-5-maas", status: "GA → Deprecated¹", input: 1, output: 3.2 },
-  { family: "Kimi", id: "moonshotai/kimi-k2-thinking-maas", status: "GA → Deprecated¹", input: 0.6, output: 2.5 },
-  { family: "MiniMax", id: "minimaxai/minimax-m2-maas", status: "GA → Deprecated¹", input: 0.3, output: 1.2 },
-  { family: "Qwen", id: "qwen/qwen3-next-80b-a3b-instruct-maas", status: "GA → Deprecated¹", input: 0.15, output: 1.2 },
-  { family: "Qwen", id: "qwen/qwen3-next-80b-a3b-thinking-maas", status: "GA → Deprecated¹", input: 0.15, output: 1.2 },
-  { family: "Qwen", id: "qwen/qwen3-coder-480b-a35b-instruct-maas", status: "GA → Deprecated¹", input: 0.22, output: 1.8 },
-  { family: "Qwen", id: "qwen/qwen3-235b-a22b-instruct-2507-maas", status: "GA → Deprecated¹", input: 0.22, output: 0.88 },
-  { family: "DeepSeek", id: "deepseek-ai/deepseek-v3.2-maas", status: "GA → Deprecated¹", input: 0.56, output: 1.68 },
-  { family: "DeepSeek", id: "deepseek-ai/deepseek-v3.1-maas", status: "GA → Deprecated¹", input: 0.6, output: 1.7 },
-  { family: "DeepSeek", id: "deepseek-ai/deepseek-r1-0528-maas", status: "GA → Deprecated¹", input: 1.35, output: 5.4 },
-  { family: "Meta", id: "meta/llama-4-scout-17b-16e-instruct-maas", status: "GA", input: 0.25, output: 0.7 },
-  { family: "Meta", id: "meta/llama-4-maverick-17b-128e-instruct-maas", status: "GA", input: 0.35, output: 1.15 },
-  { family: "Meta", id: "meta/llama-3.3-70b-instruct-maas", status: "GA → Deprecated¹", input: 0.72, output: 0.72 },
+  { family: "Gemini", id: "gemini-2.5-flash-lite", status: "GA · 10/16 종료 예정²", modality: "VLM", input: 0.1, output: 0.4 },
+  { family: "Gemini", id: "gemini-2.5-flash", status: "GA · 10/16 종료 예정²", modality: "VLM", input: 0.3, output: 2.5 },
+  { family: "Gemini", id: "gemini-2.5-pro", status: "GA · 10/16 종료 예정²", modality: "VLM", input: 1.25, output: 10 },
+  { family: "Gemini", id: "gemini-3-flash-preview", status: "Preview", modality: "VLM", input: 0.5, output: 3 },
+  { family: "Gemini", id: "gemini-3.1-flash-lite", status: "GA", modality: "VLM", input: 0.25, output: 1.5 },
+  { family: "Gemini", id: "gemini-3.1-pro-preview", status: "Preview", modality: "VLM", input: 2, output: 12 },
+  { family: "Gemini", id: "gemini-3.5-flash-lite", status: "GA", modality: "VLM", input: 0.3, output: 2.5 },
+  { family: "Gemini", id: "gemini-3.5-flash", status: "GA", modality: "VLM", input: 1.5, output: 9 },
+  { family: "Gemini", id: "gemini-3.6-flash", status: "GA", modality: "VLM", input: 1.5, output: 7.5 },
+  { family: "Gemma", id: "google/gemma-4-26b-a4b-it-maas", status: "Experimental", modality: "VLM", input: 0.15, output: 0.6 },
+  { family: "OpenAI", id: "openai/gpt-oss-20b-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.07, output: 0.25 },
+  { family: "OpenAI", id: "openai/gpt-oss-120b-maas", status: "GA", modality: "Text", input: 0.09, output: 0.36 },
+  { family: "GLM", id: "zai-org/glm-4.7-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.6, output: 2.2 },
+  { family: "GLM", id: "zai-org/glm-5-maas", status: "GA → Deprecated¹", modality: "Text", input: 1, output: 3.2 },
+  { family: "Kimi", id: "moonshotai/kimi-k2-thinking-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.6, output: 2.5 },
+  { family: "MiniMax", id: "minimaxai/minimax-m2-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.3, output: 1.2 },
+  { family: "Qwen", id: "qwen/qwen3-next-80b-a3b-instruct-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.15, output: 1.2 },
+  { family: "Qwen", id: "qwen/qwen3-next-80b-a3b-thinking-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.15, output: 1.2 },
+  { family: "Qwen", id: "qwen/qwen3-coder-480b-a35b-instruct-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.22, output: 1.8 },
+  { family: "Qwen", id: "qwen/qwen3-235b-a22b-instruct-2507-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.22, output: 0.88 },
+  { family: "DeepSeek", id: "deepseek-ai/deepseek-v3.2-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.56, output: 1.68 },
+  { family: "DeepSeek", id: "deepseek-ai/deepseek-v3.1-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.6, output: 1.7 },
+  { family: "DeepSeek", id: "deepseek-ai/deepseek-r1-0528-maas", status: "GA → Deprecated¹", modality: "Text", input: 1.35, output: 5.4 },
+  { family: "Meta", id: "meta/llama-4-scout-17b-16e-instruct-maas", status: "GA", modality: "VLM", input: 0.25, output: 0.7 },
+  { family: "Meta", id: "meta/llama-4-maverick-17b-128e-instruct-maas", status: "GA", modality: "VLM", input: 0.35, output: 1.15 },
+  { family: "Meta", id: "meta/llama-3.3-70b-instruct-maas", status: "GA → Deprecated¹", modality: "Text", input: 0.72, output: 0.72 },
+  { family: "Grok", id: "xai/grok-4.3", status: "Preview · Fixed quota", modality: "VLM", input: 1.25, output: 2.5 },
+  { family: "Grok", id: "xai/grok-4.20-reasoning", status: "Preview · Fixed quota", modality: "VLM", input: 1.25, output: 2.5 },
+  { family: "Grok", id: "xai/grok-4.20-non-reasoning", status: "Preview · Fixed quota", modality: "VLM", input: 1.25, output: 2.5 },
+  { family: "Grok", id: "xai/grok-4.1-fast-reasoning", status: "Deprecated · 8/20 종료³", modality: "VLM", input: 0.2, output: 0.5 },
+  { family: "Grok", id: "xai/grok-4.1-fast-non-reasoning", status: "Deprecated · 8/20 종료³", modality: "VLM", input: 0.2, output: 0.5 },
+  { family: "Claude", id: "claude-sonnet-5", status: "GA · 8/31까지 promo⁴", modality: "VLM", input: 2, output: 10 },
+  { family: "Claude", id: "claude-opus-5", status: "GA", modality: "VLM", input: 5, output: 25 },
+  { family: "Claude", id: "claude-fable-5", status: "GA", modality: "VLM", input: 10, output: 50 },
+  { family: "Claude", id: "claude-opus-4-8", status: "GA", modality: "VLM", input: 5, output: 25 },
+  { family: "Claude", id: "claude-opus-4-7", status: "GA", modality: "VLM", input: 5, output: 25 },
+  { family: "Claude", id: "claude-sonnet-4-6", status: "GA", modality: "VLM", input: 3, output: 15 },
+  { family: "Claude", id: "claude-opus-4-6", status: "GA", modality: "VLM", input: 5, output: 25 },
+  { family: "Claude", id: "claude-opus-4-5", status: "GA", modality: "VLM", input: 5, output: 25 },
+  { family: "Claude", id: "claude-sonnet-4-5", status: "GA", modality: "VLM", input: 3, output: 15 },
+  { family: "Claude", id: "claude-haiku-4-5", status: "GA", modality: "VLM", input: 1, output: 5 },
+  { family: "Claude", id: "claude-sonnet-4", status: "GA", modality: "VLM", input: 3, output: 15 },
+  { family: "Mistral", id: "mistral-medium-3", status: "GA", modality: "Text", input: 0.4, output: 2 },
+  { family: "Mistral", id: "mistral-small-2503", status: "GA", modality: "VLM", input: 0.1, output: 0.3 },
+  { family: "Mistral", id: "codestral-2", status: "GA", modality: "Text", input: 0.3, output: 0.9 },
 ];
 
 const EXACT_CALLS = 23_676;
@@ -47,12 +67,61 @@ const EXACT_OUTPUT = 22_156_490;
 const AVG_INPUT = Math.round(EXACT_INPUT / EXACT_CALLS);
 const AVG_OUTPUT = Math.round(EXACT_OUTPUT / EXACT_CALLS);
 const OBSERVED_COST = 310_512;
+const CHART_RANGES = {
+  full: { input: [0, 16] as [number, number], output: [0, 80] as [number, number], inputTicks: [0, 2.5, 5, 7.5, 10, 12.5, 15], outputTicks: [0, 10, 20, 30, 40, 50, 60, 70, 80] },
+  budget: { input: [0, 2.1] as [number, number], output: [0, 12.5] as [number, number], inputTicks: [0, 0.5, 1, 1.5, 2], outputTicks: [0, 2, 4, 6, 8, 10, 12] },
+};
 
 const won = (value: number) => `₩${Math.round(value).toLocaleString("ko-KR")}`;
 const number = (value: number) => Math.round(value).toLocaleString("ko-KR");
 
 function estimateWon(model: Model, calls: number, avgInput: number, avgOutput: number, fx: number) {
   return calls * ((avgInput * model.input + avgOutput * model.output) / 1_000_000) * fx;
+}
+
+function scalePosition(value: number, [min, max]: [number, number]) {
+  return ((value - min) / (max - min)) * 100;
+}
+
+function makeTicks(max: number) {
+  return Array.from({ length: 6 }, (_, index) => Number(((max * index) / 5).toPrecision(3)));
+}
+
+function modelGroup(model: Model) {
+  if (model.family === "Gemini") return "gemini";
+  if (model.family === "OpenAI") return "openai";
+  if (model.family === "Gemma") return "gemma";
+  if (model.family === "Claude") return "claude";
+  if (model.family === "Grok") return "grok";
+  if (model.family === "Mistral") return "mistral";
+  return "open";
+}
+
+function shortModelName(model: Model) {
+  return model.id
+    .replace("google/", "")
+    .replace("openai/", "")
+    .replace("zai-org/", "")
+    .replace("moonshotai/", "")
+    .replace("minimaxai/", "")
+    .replace("deepseek-ai/", "")
+    .replace("meta/", "")
+    .replace("qwen/", "")
+    .replace("xai/", "")
+    .replace(/-maas$/, "");
+}
+
+function isDeprecated(model: Model) {
+  return model.status.includes("Deprecated") || model.status.includes("종료 예정");
+}
+
+function clusterOffset(model: Model, models: Model[]) {
+  const cluster = models.filter((candidate) => candidate.input === model.input && candidate.output === model.output);
+  if (cluster.length < 2) return { x: 0, y: 0, size: 1 };
+  const index = cluster.findIndex((candidate) => candidate.id === model.id);
+  const angle = -Math.PI / 2 + (index * Math.PI * 2) / cluster.length;
+  const radius = cluster.length === 2 ? 8 : 12;
+  return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius, size: cluster.length };
 }
 
 export default function Home() {
@@ -63,15 +132,23 @@ export default function Home() {
   const [avgInput, setAvgInput] = useState(AVG_INPUT);
   const [avgOutput, setAvgOutput] = useState(AVG_OUTPUT);
   const [fx, setFx] = useState(1365);
+  const [chartFamily, setChartFamily] = useState("all");
+  const [modalityFilter, setModalityFilter] = useState("all");
+  const [chartRange, setChartRange] = useState<keyof typeof CHART_RANGES>("full");
+  const [zoomFactor, setZoomFactor] = useState(1);
 
   const selected = MODELS.find((model) => model.id === selectedId) ?? MODELS[1];
   const projected = estimateWon(selected, calls, avgInput, avgOutput, fx);
   const scaledObserved = OBSERVED_COST * (calls / EXACT_CALLS);
   const saving = scaledObserved ? (1 - projected / scaledObserved) * 100 : 0;
   const perCall = calls ? projected / calls : 0;
+  const cheapestForWorkload = useMemo(
+    () => MODELS.filter((model) => !isDeprecated(model)).sort((a, b) => estimateWon(a, EXACT_CALLS, AVG_INPUT, AVG_OUTPUT, 1365) - estimateWon(b, EXACT_CALLS, AVG_INPUT, AVG_OUTPUT, 1365)).slice(0, 5),
+    [],
+  );
 
   const sortedModels = useMemo(() => {
-    return [...MODELS].sort((a, b) => {
+    return MODELS.filter((model) => modalityFilter === "all" || model.modality === modalityFilter).sort((a, b) => {
       const aValue = sortKey === "workload" ? estimateWon(a, EXACT_CALLS, AVG_INPUT, AVG_OUTPUT, 1365) : a[sortKey];
       const bValue = sortKey === "workload" ? estimateWon(b, EXACT_CALLS, AVG_INPUT, AVG_OUTPUT, 1365) : b[sortKey];
       const order = typeof aValue === "number" && typeof bValue === "number"
@@ -79,7 +156,7 @@ export default function Home() {
         : String(aValue).localeCompare(String(bValue), "ko");
       return sortAsc ? order : -order;
     });
-  }, [sortKey, sortAsc]);
+  }, [sortKey, sortAsc, modalityFilter]);
 
   function sortBy(key: SortKey) {
     if (sortKey === key) setSortAsc((value) => !value);
@@ -90,6 +167,20 @@ export default function Home() {
   }
 
   const arrow = (key: SortKey) => sortKey === key ? (sortAsc ? " ↑" : " ↓") : "";
+  const baseRange = CHART_RANGES[chartRange];
+  const inputMax = baseRange.input[1] / zoomFactor;
+  const outputMax = baseRange.output[1] / zoomFactor;
+  const activeRange = {
+    input: [0, inputMax] as [number, number],
+    output: [0, outputMax] as [number, number],
+    inputTicks: makeTicks(inputMax),
+    outputTicks: makeTicks(outputMax),
+  };
+  const plottedModels = MODELS.filter((model) => {
+    const modalityMatches = modalityFilter === "all" || model.modality === modalityFilter;
+    const insideRange = model.input <= activeRange.input[1] && model.output <= activeRange.output[1];
+    return modalityMatches && insideRange;
+  });
 
   return (
     <main>
@@ -126,7 +217,7 @@ export default function Home() {
 
       <section className="section shell" id="current">
         <div className="section-head">
-          <div><span className="kicker">01 · WHAT HAPPENED</span><h2>이번 달, 거의 모든 호출이<br />비싼 Flash에 몰렸다.</h2></div>
+          <div><span className="kicker">01 · WHAT HAPPENED</span><h2><a className="billing-title-link" href="./billing-2026-08.html">이번 달</a>, 거의 모든 호출이<br />비싼 Flash에 몰렸다.</h2><a className="billing-footnote" href="./billing-2026-08.html">이번달 호출내역 보기 →</a></div>
           <p>Billing 요약에서는 Gemini 3.5 Flash가 호출의 98.8%, 모델 비용의 97%를 차지했다. Monitoring 원시 합계로는 출력 계열 비용이 약 76%였다.</p>
         </div>
 
@@ -200,21 +291,71 @@ export default function Home() {
 
       <section className="section shell" id="models">
         <div className="section-head">
-          <div><span className="kicker">03 · MODEL MENU</span><h2>Agent Platform MaaS<br />전체 후보 26개</h2></div>
-          <p>API function calling을 지원하고 이미지 생성 출력은 하지 않는 전체 비교 풀이다. 기본 정렬은 현재 사용량 환산 비용이 낮은 순이다. 로봇 VLM 대체 전에는 이미지 입력 지원을 별도로 확인한다.</p>
+          <div><span className="kicker">03 · MODEL MENU</span><h2>GCP 관리형 API<br />전체 후보 {MODELS.length}개</h2></div>
+          <p>GCP에서 관리형 API로 호출 가능하고 function calling을 지원하는 VLM과 텍스트 전용 모델을 함께 비교한다. 이미 종료된 모델은 제외했고, 아직 종료일 전인 Deprecated 모델은 일정과 함께 남겼다.</p>
+        </div>
+        <div className="price-plot-shell">
+          <div className="price-plot-head">
+            <div><span className="kicker">INPUT × OUTPUT PRICE MAP</span><h3>{plottedModels.length}개 모델 입·출력 단가 분포</h3><p>2026-08-13 · USD / 100만 토큰 · 실제 가격 간격을 보존한 선형 축 · 왼쪽 아래일수록 저렴</p></div>
+            <div className="plot-controls">
+              <label>입력 유형<select value={modalityFilter} onChange={(e) => setModalityFilter(e.target.value)}><option value="all">전체</option><option value="VLM">VLM (이미지 입력)</option><option value="Text">Text only</option></select></label>
+              <label>표시 범위<select value={chartRange} onChange={(e) => { setChartRange(e.target.value as keyof typeof CHART_RANGES); setZoomFactor(1); }}><option value="full">전체 가격대</option><option value="budget">저가권 확대</option></select></label>
+              <label>계열 강조<select value={chartFamily} onChange={(e) => setChartFamily(e.target.value)}><option value="all">전체</option>{[...new Set(MODELS.map((model) => model.family))].map((family) => <option key={family} value={family}>{family}</option>)}</select></label>
+              <div className="zoom-control" aria-label="가격 분포 확대 조절">
+                <span>ZOOM <b>{zoomFactor.toFixed(1)}×</b></span>
+                <button type="button" onClick={() => setZoomFactor((value) => Math.max(1, value - 0.5))} aria-label="축소">−</button>
+                <input type="range" min="1" max="8" step="0.5" value={zoomFactor} onChange={(e) => setZoomFactor(Number(e.target.value))} aria-label="확대 배율" />
+                <button type="button" onClick={() => setZoomFactor((value) => Math.min(8, value + 0.5))} aria-label="확대">+</button>
+                <button type="button" className="zoom-reset" onClick={() => setZoomFactor(1)}>RESET</button>
+              </div>
+            </div>
+          </div>
+          <div className="price-plot-layout">
+            <div className="plot-with-y-label">
+              <div className="y-axis-title">텍스트 출력 단가 ($ / 1M)</div>
+              <div className="price-plot" role="img" aria-label={`${plottedModels.length}개 GCP 관리형 API 모델의 입력 단가와 텍스트 출력 단가 산점도. 왼쪽 아래일수록 저렴합니다.`}>
+                <div className="efficient-corner"><span>더 저렴</span><b>↙</b></div>
+                {activeRange.inputTicks.map((tick) => <div key={`x-grid-${tick}`} className="plot-grid vertical" style={{ left: `${scalePosition(tick, activeRange.input)}%` }}><span>{tick}</span></div>)}
+                {activeRange.outputTicks.map((tick) => <div key={`y-grid-${tick}`} className="plot-grid horizontal" style={{ bottom: `${scalePosition(tick, activeRange.output)}%` }}><span>{tick}</span></div>)}
+                {plottedModels.map((model) => {
+                  const faded = chartFamily !== "all" && chartFamily !== model.family;
+                  const deprecated = isDeprecated(model);
+                  const offset = clusterOffset(model, plottedModels);
+                  return <button
+                    type="button"
+                    key={model.id}
+                    className={`model-point group-${modelGroup(model)}${deprecated ? " deprecated" : ""}${faded ? " faded" : ""}${offset.size > 1 ? " clustered" : ""}`}
+                    style={{ left: `${scalePosition(model.input, activeRange.input)}%`, bottom: `${scalePosition(model.output, activeRange.output)}%`, marginLeft: offset.x, marginBottom: offset.y }}
+                    aria-label={`${model.id}: 입력 ${model.input}달러, 출력 ${model.output}달러${deprecated ? ", 종료 예정" : ""}`}
+                  ><span className="point-dot" /><span className="point-tooltip"><b>{shortModelName(model)}</b><small>{model.family} · {model.modality} · {model.status}</small><em>입력 ${model.input.toFixed(2)} · 출력 ${model.output.toFixed(2)}</em></span></button>;
+                })}
+              </div>
+              <div className="x-axis-title">입력 단가 ($ / 1M)</div>
+            </div>
+            <aside className="plot-side">
+              <div className="plot-legend"><span><i className="legend-dot gemini" />Gemini · 9</span><span><i className="legend-dot claude" />Claude · 11</span><span><i className="legend-dot grok" />Grok · 5</span><span><i className="legend-dot mistral" />Mistral · 3</span><span><i className="legend-dot open" />기타 MaaS · 17</span><span><i className="legend-dot deprecated" />종료 예정</span></div>
+              <div className="cheap-list"><span className="kicker">현재 토큰 비율 기준 저가 5개</span>{cheapestForWorkload.map((model, index) => <div key={model.id}><span>{index + 1}</span><p><b>{shortModelName(model)}</b><small>입력 ${model.input.toFixed(2)} / 출력 ${model.output.toFixed(2)}</small></p><strong>{won(estimateWon(model, EXACT_CALLS, AVG_INPUT, AVG_OUTPUT, 1365))}</strong></div>)}</div>
+              <p className="plot-caveat">빈 점은 종료 예정 모델이다. ZOOM은 왼쪽 아래의 저가 영역을 1–8배 확대하며 선형 축을 유지한다. 같은 단가의 점은 원래 좌표에서 12px 이내로 펼쳐 표시한다.</p>
+            </aside>
+          </div>
         </div>
         <div className="table-toolbar">
-          <span>열 제목을 눌러 정렬</span>
-          <label>정렬 기준<select value={sortKey} onChange={(e) => { setSortKey(e.target.value as SortKey); setSortAsc(true); }}><option value="workload">현재 사용량 환산 비용</option><option value="input">입력 단가</option><option value="output">출력 단가</option><option value="family">계열</option><option value="status">상태</option></select></label>
+          <span>{modalityFilter === "all" ? MODELS.length : sortedModels.length}개 표시 · 열 제목을 눌러 정렬</span>
+          <label>정렬 기준<select value={sortKey} onChange={(e) => { setSortKey(e.target.value as SortKey); setSortAsc(true); }}><option value="workload">현재 사용량 환산 비용</option><option value="input">입력 단가</option><option value="output">출력 단가</option><option value="modality">입력 유형</option><option value="family">계열</option><option value="status">상태</option></select></label>
         </div>
-        <div className="table-wrap model-table"><table><thead><tr><th><button onClick={() => sortBy("family")}>계열{arrow("family")}</button></th><th><button onClick={() => sortBy("id")}>모델 ID{arrow("id")}</button></th><th><button onClick={() => sortBy("status")}>상태{arrow("status")}</button></th><th>Function<br />calling</th><th>이미지<br />출력</th><th><button onClick={() => sortBy("input")}>입력 ${arrow("input")}</button></th><th><button onClick={() => sortBy("output")}>출력 ${arrow("output")}</button></th><th><button onClick={() => sortBy("workload")}>현재 사용량 환산{arrow("workload")}</button></th></tr></thead><tbody>{sortedModels.map((model) => <tr key={model.id}><td><span className={`family ${model.family.toLowerCase()}`}>{model.family}</span></td><td className="model-id">{model.id}</td><td><span className={`status ${model.status.toLowerCase().includes("ga") ? "ga" : "preview"}`}>{model.status}</span></td><td><span className="yes">✓ 지원</span></td><td><span className="no">— 미지원</span></td><td className="price">${model.input.toFixed(2)}</td><td className="price">${model.output.toFixed(2)}</td><td className="estimate">{won(estimateWon(model, EXACT_CALLS, AVG_INPUT, AVG_OUTPUT, 1365))}</td></tr>)}</tbody></table></div>
+        <div className="table-wrap model-table"><table><thead><tr><th><button onClick={() => sortBy("family")}>계열{arrow("family")}</button></th><th><button onClick={() => sortBy("id")}>모델 ID{arrow("id")}</button></th><th><button onClick={() => sortBy("status")}>상태{arrow("status")}</button></th><th><button onClick={() => sortBy("modality")}>입력 유형{arrow("modality")}</button></th><th>Function<br />calling</th><th>이미지<br />출력</th><th><button onClick={() => sortBy("input")}>입력 ${arrow("input")}</button></th><th><button onClick={() => sortBy("output")}>출력 ${arrow("output")}</button></th><th><button onClick={() => sortBy("workload")}>현재 사용량 환산{arrow("workload")}</button></th></tr></thead><tbody>{sortedModels.map((model) => <tr key={model.id}><td><span className={`family ${model.family.toLowerCase()}`}>{model.family}</span></td><td className="model-id">{model.id}</td><td><span className={`status ${model.status.toLowerCase().includes("ga") ? "ga" : "preview"}`}>{model.status}</span></td><td><span className={`modality ${model.modality.toLowerCase()}`}>{model.modality === "VLM" ? "Image + text" : "Text only"}</span></td><td><span className="yes">✓ 지원</span></td><td><span className="no">— 미지원</span></td><td className="price">${model.input.toFixed(2)}</td><td className="price">${model.output.toFixed(2)}</td><td className="estimate">{won(estimateWon(model, EXACT_CALLS, AVG_INPUT, AVG_OUTPUT, 1365))}</td></tr>)}</tbody></table></div>
         <div className="model-notes">
           <p><b>¹ Deprecated:</b> Open model MaaS endpoint는 2026-10-21 종료 예정. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models" target="_blank" rel="noreferrer">공식 폐기 일정 ↗</a></p>
-          <p><b>² Gemini 2.5:</b> Pro·Flash·Flash-Lite는 2026-10-16 종료 예정. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate" target="_blank" rel="noreferrer">이전 안내 ↗</a></p>
+          <p><b>² Gemini 2.5:</b> Pro·Flash·Flash-Lite는 2026-10-16 종료 예정. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions" target="_blank" rel="noreferrer">모델 수명주기 ↗</a></p>
+          <p><b>³ Grok 4.1 Fast:</b> 두 변형 모두 2026-08-20 종료 예정. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-1-fast" target="_blank" rel="noreferrer">공식 모델 정보 ↗</a></p>
+          <p><b>Grok 전체:</b> 현재 GCP 관리형 API 목록의 5개 모델을 모두 포함했다. Grok 4.2는 공식 문서에서 이전 대상으로 언급되지만 현재 관리형 모델 목록·가격표에 개별 카드가 없어 포함하지 않았다. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok" target="_blank" rel="noreferrer">xAI 관리형 모델 목록 ↗</a></p>
+          <p><b>⁴ Claude Sonnet 5:</b> 표는 2026-08-31까지의 $2 / $10 프로모션 단가다. 9월 1일부터 $3 / $15.</p>
           <p><b>긴 컨텍스트:</b> 입력 20만 토큰 초과 시 Gemini 2.5 Pro는 $2.50 / $15.00, Gemini 3.1 Pro Preview는 $4.00 / $18.00.</p>
-          <p><b>이미지:</b> Gemma 4와 Llama 4는 이미지 입력은 지원하지만 이미지 생성·출력은 지원하지 않는다. 다른 후보는 실험 전 입력 모달리티를 모델별로 확인한다.</p>
+          <p><b>입력 유형:</b> VLM은 이미지+텍스트 입력, Text only는 텍스트 입력이다. 모든 후보는 텍스트 출력만 비교하며 이미지 생성·출력 모델은 포함하지 않았다.</p>
+          <p><b>제외:</b> Jamba와 구형 Claude처럼 이미 endpoint가 종료된 모델, OCR 전용 모델, self-deploy endpoint는 제외했다. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models" target="_blank" rel="noreferrer">Partner 종료 일정 ↗</a></p>
+          <p><b>전체 목록:</b> Anthropic·xAI·Mistral을 포함한 현재 GCP 관리형 partner model 목록을 교차 확인했다. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models" target="_blank" rel="noreferrer">공식 목록 ↗</a></p>
         </div>
-        <p className="note">단위: USD / 100만 토큰. Standard PayGo · Global endpoint · 입력 20만 토큰 이하, 2026-08-12 기준. Preview·Experimental 모델은 ID, 제공 지역, 가격이 바뀔 수 있다. 배포형 endpoint가 아니라 API 호출 후보를 대상으로 한다.</p>
+        <p className="note">단위: USD / 100만 토큰. Standard PayGo · Global endpoint · 입력 20만 토큰 이하, 2026-08-13 기준. 단, Grok 카드에 Fixed quota로 표시된 모델은 프로젝트별 접근 승인·quota가 필요하다. <a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing" target="_blank" rel="noreferrer">Google Cloud 공식 가격표 ↗</a></p>
       </section>
 
       <section className="section benchmark-section">

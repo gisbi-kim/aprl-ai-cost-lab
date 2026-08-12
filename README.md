@@ -5,7 +5,8 @@ APRL 구성원이 상용 VLM/LLM 호출 비용을 이해하고, 같은 연구 �
 ## 제공 기능
 
 - 2026년 8월 APRL 공유 GCP 프로젝트의 집계 호출·토큰·비용 분석
-- 26개 MaaS 모델의 상태, Function calling, 단가 및 현재 워크로드 환산 비용 정렬
+- 45개 GCP 관리형 API 모델의 입력 유형(VLM/Text only), 상태, Function calling, 단가 및 현재 워크로드 환산 비용 정렬
+- 전체 가격대와 저가권 확대를 모두 실제 선형 축으로 비교하는 인터랙티브 산점도
 - 호출 횟수, 평균 입력·출력 토큰, 환율을 조정하는 비용 시뮬레이터
 - `0.1Hz × 24시간`(8,640회)과 `1Hz × 24시간`(86,400회) 상시 호출 프리셋
 - DeepSWE 비용–성능 그래프와 로봇 연구용 이중 호출 루프 제안
@@ -14,7 +15,7 @@ APRL 구성원이 상용 VLM/LLM 호출 비용을 이해하고, 같은 연구 �
 ## 데이터와 기준
 
 - 내부 스냅샷: Billing 및 Vertex AI Model Garden Monitoring 집계값, 2026-08-01 00:00–08-12 09:21 KST
-- 가격 스냅샷: 2026-08-12, Standard PayGo, Global endpoint, 입력 20만 토큰 이하
+- 가격 스냅샷: 2026-08-13, Standard PayGo, Global endpoint, 입력 20만 토큰 이하(Grok 일부 Fixed quota 예외)
 - 외부 참고: [Google Cloud 가격표](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing), [DeepSWE](https://deepswe.datacurve.ai/), [Arena WebDev](https://arena.ai/leaderboard/code/webdev)
 
 수치는 특정 기간의 스냅샷입니다. Preview·Experimental·Deprecated 모델의 상태와 가격은 바뀔 수 있으며, 실제 Billing에는 유효 단가 시점, SKU, 할인·크레딧, 집계 범위가 반영됩니다.
