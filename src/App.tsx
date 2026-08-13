@@ -223,7 +223,7 @@ export default function Home() {
 
         <div className="stat-grid">
           <article className="stat-card accent-red"><span>모델 비용</span><strong>₩310,512</strong><small>Cloud Run 제외 · 크레딧 적용 전</small></article>
-          <article className="stat-card"><span>API 호출</span><strong>23,676</strong><small>Monitoring 원시 합계</small></article>
+          <article className="stat-card"><span>API 호출</span><strong>38,847</strong><small>Monitoring·Logs 교차 확인</small></article>
           <article className="stat-card"><span>입력 토큰</span><strong>41.7M</strong><small>호출당 평균 1,760</small></article>
           <article className="stat-card accent-lime"><span>출력 + reasoning</span><strong>22.2M</strong><small>비용 비중 약 76%</small></article>
         </div>
@@ -247,8 +247,33 @@ export default function Home() {
 
         <details className="evidence">
           <summary>Monitoring 원시 합계와 계산 근거 보기</summary>
-          <div className="table-wrap compact"><table><thead><tr><th>모델</th><th>호출</th><th>입력 토큰</th><th>출력 계열 토큰</th><th>회당 입력</th><th>회당 출력</th></tr></thead><tbody><tr><td>gemini-3.5-flash</td><td>23,428</td><td>40,011,241</td><td>21,889,890</td><td>1,708</td><td>934</td></tr><tr><td>gemini-3.1-pro-preview</td><td>248</td><td>1,662,717</td><td>266,600</td><td>6,705</td><td>1,075</td></tr><tr className="total"><td>합계</td><td>23,676</td><td>41,673,958</td><td>22,156,490</td><td>1,760</td><td>936</td></tr></tbody></table></div>
-          <p className="note">Billing과 Monitoring의 호출 수는 집계 범위·시점·Studio 사용 포함 여부에 따라 조금 다를 수 있다. 이미지/텍스트 모달리티와 reasoning 전용 토큰은 현재 집계 시계열에서 따로 분리되지 않았다.</p>
+          <div className="evidence-body">
+            <div className="evidence-intro">
+              <p><strong>조회 기준:</strong> 2026-08-01 09:00–08-13 02:33 KST. Cloud Monitoring의 <code>model_invocation_count</code>를 모델별 합산하고, 같은 기간 Logs Explorer의 <code>GenerateContent</code> 감사 로그 수와 교차 확인했다.</p>
+              <p className="formula"><strong>38,578 + 248 + 21 = 38,847회</strong></p>
+            </div>
+            <div className="table-wrap compact"><table><thead><tr><th>모델</th><th>실제 호출</th><th>사용 비율</th><th>계산</th></tr></thead><tbody><tr><td>gemini-3.5-flash</td><td>38,578</td><td>99.308%</td><td>38,578 ÷ 38,847</td></tr><tr><td>gemini-3.1-pro-preview</td><td>248</td><td>0.638%</td><td>248 ÷ 38,847</td></tr><tr><td>gemini-3.5-flash-lite</td><td>21</td><td>0.054%</td><td>21 ÷ 38,847</td></tr><tr className="total"><td>합계</td><td>38,847</td><td>100%</td><td>Monitoring = Logs</td></tr></tbody></table></div>
+            <div className="evidence-grid">
+              <article><span>정상 호출</span><strong>38,788</strong><small>전체의 99.848%</small></article>
+              <article><span>오류</span><strong>59</strong><small>전체의 0.152%</small></article>
+              <article><span>Python 요청</span><strong>37,857</strong><small>전체의 약 97.5%</small></article>
+            </div>
+            <div className="evidence-findings">
+              <h4>로그에서 확인된 것</h4>
+              <ul>
+                <li>호출은 공용 서비스 계정 하나로 집중됐고, 대부분 <code>python-requests/2.31.0</code>을 사용했다.</li>
+                <li>수 초 간격의 연속 호출이어서 사람이 콘솔에서 한 번씩 실행한 형태보다 Python 반복 처리·배치 작업일 가능성이 높다.</li>
+                <li>감사 로그의 요청에는 모델명과 호출 시각·호출 주체·클라이언트 정보는 있지만 프롬프트, 이미지, 응답 본문은 저장되지 않았다.</li>
+              </ul>
+              <p><strong>따라서 알 수 없는 것:</strong> 어떤 태스크였는지, 이미지가 총 몇 장이었는지, 한 요청에 이미지가 몇 장 들어갔는지는 이 로그만으로 확정할 수 없다.</p>
+            </div>
+            <details className="token-snapshot">
+              <summary>이전 토큰·비용 계산 스냅샷 보기</summary>
+              <div className="table-wrap compact"><table><thead><tr><th>모델</th><th>호출</th><th>입력 토큰</th><th>출력 계열 토큰</th><th>회당 입력</th><th>회당 출력</th></tr></thead><tbody><tr><td>gemini-3.5-flash</td><td>23,428</td><td>40,011,241</td><td>21,889,890</td><td>1,708</td><td>934</td></tr><tr><td>gemini-3.1-pro-preview</td><td>248</td><td>1,662,717</td><td>266,600</td><td>6,705</td><td>1,075</td></tr><tr className="total"><td>합계</td><td>23,676</td><td>41,673,958</td><td>22,156,490</td><td>1,760</td><td>936</td></tr></tbody></table></div>
+              <p className="note">이 표는 2026-08-12 09:21 KST까지의 이전 스냅샷으로, 위 최신 호출 합계와 마감 시점이 다르다. 이미지/텍스트 모달리티와 reasoning 전용 토큰은 이 시계열에서 완전히 분리되지 않았다.</p>
+            </details>
+            <p className="note">Billing 보고서의 Gemini SKU 행에 표시되는 <code>count</code>는 호출 횟수가 아니라 과금 토큰량이다. 실제 호출 수는 Monitoring의 <code>model_invocation_count</code> 또는 같은 범위의 <code>GenerateContent</code> 감사 로그로 확인해야 한다.</p>
+          </div>
         </details>
       </section>
 

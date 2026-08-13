@@ -14,7 +14,8 @@ APRL 구성원이 상용 VLM/LLM 호출 비용을 이해하고, 같은 연구 �
 
 ## 데이터와 기준
 
-- 내부 스냅샷: Billing 및 Vertex AI Model Garden Monitoring 집계값, 2026-08-01 00:00–08-12 09:21 KST
+- 호출 스냅샷: Cloud Monitoring `model_invocation_count` 및 Logs Explorer `GenerateContent` 감사 로그 교차 확인, 2026-08-01 09:00–08-13 02:33 KST
+- 토큰·비용 스냅샷: Billing 및 Vertex AI Model Garden Monitoring 집계값, 2026-08-01 00:00–08-12 09:21 KST
 - 가격 스냅샷: 2026-08-13, Standard PayGo, Global endpoint, 입력 20만 토큰 이하(Grok 일부 Fixed quota 예외)
 - 외부 참고: [Google Cloud 가격표](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing), [DeepSWE](https://deepswe.datacurve.ai/), [Arena WebDev](https://arena.ai/leaderboard/code/webdev)
 
@@ -48,6 +49,7 @@ npm run build
 
 ## 알려진 한계
 
+- 감사 로그에는 모델, 시각, 호출 주체와 클라이언트 정보가 남지만 프롬프트·이미지·응답 본문은 없어 태스크 내용이나 이미지 장수를 복원할 수 없습니다.
 - 현재 집계 시계열만으로 이미지/텍스트 입력 토큰과 reasoning 전용 토큰을 완전히 분리할 수 없습니다.
 - 모델별 이미지 입력 지원은 실제 실험 전에 최신 공식 모델 문서에서 다시 확인해야 합니다.
 - 시뮬레이션은 방향 비교용이며 청구서를 재현하지 않습니다.

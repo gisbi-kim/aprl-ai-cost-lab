@@ -75,9 +75,28 @@ h1 em, h2 em { color:var(--red); font-style:normal; }
 .evidence { margin-top:22px; background:var(--cream); border:1px solid var(--line); }
 .evidence summary { padding:20px 24px; cursor:pointer; font-weight:750; }
 .evidence[open] summary { border-bottom:1px solid var(--line); }
+.evidence-body { padding:22px; }
+.evidence-intro { display:flex; justify-content:space-between; align-items:center; gap:28px; margin-bottom:18px; }
+.evidence-intro p { margin:0; }
+.evidence-intro code, .evidence-findings code, .evidence .note code { font-family:var(--font-geist-mono), monospace; font-size:.92em; }
+.formula { flex:0 0 auto; padding:10px 14px; background:#fff; border:1px solid var(--line); font-family:var(--font-geist-mono), monospace; }
+.evidence-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+.evidence-grid article { display:flex; flex-direction:column; gap:4px; padding:16px; background:#fff; border:1px solid var(--line); }
+.evidence-grid span, .evidence-grid small { color:#6b777c; font-size:12px; }
+.evidence-grid strong { font-size:24px; }
+.evidence-findings { padding:18px 20px; background:#fff; border-left:4px solid var(--lime); }
+.evidence-findings h4 { margin:0 0 10px; }
+.evidence-findings ul { margin:0 0 12px; padding-left:20px; }
+.evidence-findings li + li { margin-top:7px; }
+.evidence-findings p { margin:0; }
+.token-snapshot { margin-top:16px; border:1px solid var(--line); background:#fff; }
+.token-snapshot summary { padding:15px 18px; }
+.token-snapshot[open] summary { border-bottom:1px solid var(--line); }
 .compact { margin:18px 20px 8px; }
 .note { color:#69757b; font-size:12px; line-height:1.65; }
 .evidence .note { padding:0 22px 18px; }
+.evidence-body > .compact { margin:0; }
+.evidence-body > .note { margin:18px 0 0; padding:0; }
 .simulator-section { background:var(--ink); color:white; }
 .section-head.light .kicker, .section-head.light > p { color:#9fb0b8; }
 .section-head.light h2 { color:white; }
@@ -292,6 +311,9 @@ footer a { font-size:12px; }
   .two-col { gap:12px; }
   .panel, .panel-light, .result-card { padding:22px; }
   .usage-row { align-items:start; flex-direction:column; gap:8px; }
+  .evidence-intro { align-items:flex-start; flex-direction:column; gap:12px; }
+  .evidence-grid { grid-template-columns:1fr; }
+  .evidence-body { padding:16px; }
   .three-inputs { grid-template-columns:1fr; }
   .presets { flex-direction:column; }
   .presets button { text-align:left; }
